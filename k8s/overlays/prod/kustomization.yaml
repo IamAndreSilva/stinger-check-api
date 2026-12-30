@@ -10,9 +10,9 @@ resources:
 
 images:
   - name: ghcr.io/iamandresilva/stinger-check-api
-    newTag: a4a5df732e4a7fc7b45e786b0cc31561c0872556
+    newTag: 66a48babf4328c470fdf2921516b1ccfb1369ca2
   - name: ghcr.io/iamandresilva/stinger-check-ui
-    newTag: ac206f132fca7789bfd55a23e5f1a1c47277d103
+    newTag: e1420991cf6697c8f728c9234e46504152c8851d
 
 configMapGenerator:
   - name: api-config
