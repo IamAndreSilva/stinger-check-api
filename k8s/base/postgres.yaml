@@ -24,6 +24,12 @@ spec:
       labels:
         app: postgres
     spec:
+      # Start as the image's postgres user, so the entrypoint runs Postgres directly instead of
+      # dropping from root with gosu: after the 7.0.0-48 kernel update, gosu spins at 100% CPU on
+      # this arm64 node and never starts Postgres. The data directory is already owned by uid 999.
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
       containers:
         - name: postgres
           image: postgres:16
