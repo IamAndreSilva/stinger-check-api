@@ -151,4 +151,4 @@ kubectl -n stinger-check port-forward svc/ui 8081:80
 4. `kubectl apply -k k8s/overlays/prod`
 5. Add `https://<host>/api/login/oauth2/code/google` as an authorised redirect URI on the Google OAuth client.
 
-The API trusts `X-Forwarded-*` headers in the cluster (`SERVER_FORWARD_HEADERS_STRATEGY=native`), so it must only be reachable through the ingress.
+The API trusts `X-Forwarded-*` headers in the cluster (`SERVER_REQUEST_HEADER_FORWARDED_STRATEGY=web-server`), so it must only be reachable through the ingress.
